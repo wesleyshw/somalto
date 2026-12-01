@@ -1,0 +1,9 @@
+<?php
+// Desenvolvimento local (XAMPP). Copie para config/config.local.php.
+return [
+    'APP_AMBIENTE' => 'dev',
+    'APP_URL'      => 'http://127.0.0.1:8090',
+    'DB_USUARIO'   => 'root',
+    'DB_SENHA'     => '',
+    'MAIL_MODO'    => 'arquivo',
+];

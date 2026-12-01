@@ -1,0 +1,15 @@
+config/config.local.php
+storage/emails/*
+storage/logs/*
+storage/backups/*
+storage/tmp/
+storage/logs/tarefa_diaria.dia
+!storage/*/.gitkeep
+storage/hash_ficticio.txt
+
+# Extratos bancários reais usados em testes manuais (dados pessoais): nunca versionar
+/*.ofx
+/*.qfx
+/*.csv
+/*.pdf
+storage/encerramentos.txt

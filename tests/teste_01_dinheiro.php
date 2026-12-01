@@ -1,0 +1,21 @@
+<?php
+igual(123456, dinheiro_para_centavos('1.234,56'), 'formato BR com milhar');
+igual(123456, dinheiro_para_centavos('1234,56'), 'formato BR sem milhar');
+igual(123456, dinheiro_para_centavos('1234.56'), 'formato do banco');
+igual(123400, dinheiro_para_centavos('1.234'), 'milhar BR sem decimais');
+igual(1250, dinheiro_para_centavos('12.5'), 'ponto decimal 1 casa');
+igual(500, dinheiro_para_centavos('R$ 5'), 'com R$');
+igual(null, dinheiro_para_centavos('abc'), 'texto inválido');
+igual(null, dinheiro_para_centavos('1,234,56'), 'formato ambíguo');
+igual(null, dinheiro_para_centavos('9999999999999'), 'acima do limite');
+igual('R$ 1.234,56', moeda(123456), 'moeda()');
+igual('-R$ 0,05', moeda(-5), 'moeda negativa');
+igual('1234.56', centavos_para_db(123456), 'centavos_para_db');
+igual('2026-02-28', somar_meses('2026-01-31', 1, 31), 'somar_meses fim de mês');
+igual('2026-03-31', somar_meses('2026-01-31', 2, 31), 'somar_meses volta ao dia preferido');
+igual('2027-01-15', somar_meses('2026-12-15', 1, 15), 'virada de ano');
+igual(null, validar_data('2026-02-30'), 'data inexistente');
+igual('2026-02-28', validar_data('2026-02-28'), 'data válida');
+igual('painel.php', url_interna_segura('https://mal.example/x'), 'redirect externo bloqueado');
+igual('painel.php', url_interna_segura('//mal.example'), 'redirect // bloqueado');
+igual('extrato.php?de=2026-01-01', url_interna_segura('extrato.php?de=2026-01-01'), 'redirect interno aceito');

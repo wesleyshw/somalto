@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Somalto · Demonstração de estilo</title>
+<link rel="icon" href="../public/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../public/assets/css/estilo.css">
+<link rel="stylesheet" href="../public/assets/css/impressao.css" media="print">
+<script src="../public/assets/js/app.js" defer></script>
+</head>
+<body class="app">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-linha">
+    <input type="checkbox" id="menu-alternar" class="menu-alternar" aria-label="Abrir menu">
+    <label for="menu-alternar" class="menu-botao" aria-hidden="true"><span></span><span></span><span></span></label>
+    <a class="marca" href="#">
+      <svg class="logo" viewBox="0 0 172 48" role="img" aria-labelledby="logo-titulo" xmlns="http://www.w3.org/2000/svg">
+        <title id="logo-titulo">Somalto</title>
+        <rect x="0" y="0" width="48" height="48" rx="12" fill="#0F7B5F"/>
+        <rect x="11" y="26" width="7" height="11" rx="2" fill="#FFFFFF"/>
+        <rect x="20.5" y="19" width="7" height="18" rx="2" fill="#FFFFFF"/>
+        <rect x="30" y="11" width="7" height="26" rx="2" fill="#FFFFFF"/>
+        <rect x="8" y="38.5" width="32" height="3" rx="1.5" fill="#D99A00"/>
+        <text x="60" y="33" fill="currentColor" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="27" font-weight="700" letter-spacing="0.5">Somalto</text>
+      </svg>
+    </a>
+    <span class="saldo-topo" title="Saldo atual">Saldo <strong class="">R$ 12.345,67</strong></span>
+    <a class="botao botao-primario nova-despesa" href="#">+ Nova despesa</a>
+    <nav class="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="#" aria-current="page">Painel</a></li>
+        <li><a href="#">Dívidas</a></li>
+        <li><a href="#">Recebimentos</a></li>
+        <li><a href="#">Fontes de renda</a></li>
+        <li><a href="#">Movimentações</a></li>
+        <li><a href="#">Extrato</a></li>
+        <li><a href="#">Simulador</a></li>
+        <li><a href="#">Categorias</a></li>
+      </ul>
+      <div class="menu-usuario">
+        <a href="#">Maria da Silva</a>
+        <form method="post" action="#"><button type="submit" class="link">Sair</button></form>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" class="conteudo">
+  <div class="alerta alerta-aviso" role="status">Confirme seu e-mail para receber lembretes e poder recuperar a senha. <a href="#">Reenviar confirmação</a></div>
+  <div class="alerta alerta-sucesso" role="status">Dívida salva com sucesso.</div>
+  <div class="alerta alerta-erro" role="alert">Informe um valor maior que zero.</div>
+  <div class="alerta alerta-info" role="status">Há 2 recebimentos previstos aguardando confirmação.</div>
+
+  <div class="pagina-titulo">
+    <h1>Painel</h1>
+    <div class="acoes">
+      <button type="button" class="botao botao-secundario" data-imprimir>Imprimir</button>
+      <a class="botao botao-primario" href="#">+ Nova despesa</a>
+    </div>
+  </div>
+
+  <p class="somente-impressao">Relatório gerado em 16/11/2026 — este texto só aparece na impressão.</p>
+
+  <div class="grade">
+    <div class="indicador"><span class="indicador-rotulo">Saldo atual</span><span class="indicador-valor positivo">R$ 12.345,67</span><small>Atualizado agora</small></div>
+    <div class="indicador"><span class="indicador-rotulo">A pagar no mês</span><span class="indicador-valor negativo">R$ 3.210,00</span></div>
+    <div class="indicador"><span class="indicador-rotulo">A receber no mês</span><span class="indicador-valor">R$ 5.800,00</span></div>
+    <div class="indicador"><span class="indicador-rotulo">Dívidas atrasadas</span><span class="indicador-valor neutro">0</span></div>
+  </div>
+
+  <div class="grade-2">
+    <section class="cartao">
+      <h2 class="cartao-titulo">Alertas <a href="#">Ver todos</a></h2>
+      <ul class="lista-alertas">
+        <li class="alerta-erro"><span>Atrasada há 3 dia(s): Cartão (R$ 450,00)</span> <a class="botao botao-pequeno" href="#">Pagar</a></li>
+        <li class="alerta-aviso"><span>Vence hoje: Aluguel (R$ 1.500,00)</span> <a class="botao botao-pequeno" href="#">Pagar</a></li>
+        <li class="alerta-info"><span>Vence em 2 dia(s): Internet (R$ 99,90)</span> <a class="botao botao-pequeno" href="#">Pagar</a></li>
+      </ul>
+    </section>
+    <section class="cartao">
+      <h2 class="cartao-titulo">Gastos por categoria</h2>
+      <div class="pilha">
+        <div><strong>Moradia</strong> <span class="texto-suave">— 45%</span><div class="barra"><span class="barra-preenchida p45"></span></div></div>
+        <div><strong>Alimentação</strong> <span class="texto-suave">— 30%</span><div class="barra"><span class="barra-preenchida p30"></span></div></div>
+        <div><strong>Lazer (acima da meta)</strong> <span class="texto-suave">— 85%</span><div class="barra negativo"><span class="barra-preenchida p85"></span></div></div>
+        <div><strong>Transporte</strong> <span class="texto-suave">— 10%</span><div class="barra aviso"><span class="barra-preenchida p10"></span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <h2>Selos</h2>
+  <p>
+    <span class="selo selo-ativa">Ativa</span>
+    <span class="selo selo-inativa">Inativa</span>
+    <span class="selo selo-pendente">Pendente</span>
+    <span class="selo selo-liquidada">Liquidada</span>
+    <span class="selo selo-cancelada">Cancelada</span>
+    <span class="selo selo-efetivada">Efetivada</span>
+    <span class="selo selo-prevista">Prevista</span>
+    <span class="selo selo-estornada">Estornada</span>
+    <span class="selo selo-atrasada">Atrasada</span>
+  </p>
+
+  <h2>Abas</h2>
+  <nav aria-label="Filtro de status">
+    <ul class="abas">
+      <li><a href="#" aria-current="page">Pendentes</a></li>
+      <li><a href="#">Liquidadas</a></li>
+      <li><a href="#">Canceladas</a></li>
+      <li><a href="#">Todas</a></li>
+    </ul>
+  </nav>
+
+  <form class="filtros" method="get" action="#">
+    <div class="campo"><label for="f-de">De</label><input type="date" id="f-de" name="de" value="2026-11-01"></div>
+    <div class="campo"><label for="f-ate">Até</label><input type="date" id="f-ate" name="ate" value="2026-11-30"></div>
+    <div class="campo"><label for="f-cat">Categoria</label><select id="f-cat" name="categoria"><option>Todas</option><option>Moradia</option></select></div>
+    <button type="submit" class="botao">Filtrar</button>
+  </form>
+
+  <div class="tabela-wrap">
+    <table class="tabela">
+      <caption>Dívidas pendentes</caption>
+      <thead>
+        <tr><th scope="col">Descrição</th><th scope="col">Categoria</th><th scope="col">Vencimento</th><th scope="col" class="num">Valor</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Ações</span></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-rotulo="Descrição">Aluguel de novembro</td><td data-rotulo="Categoria">Moradia</td><td data-rotulo="Vencimento">16/11/2026</td>
+          <td data-rotulo="Valor" class="num">R$ 1.500,00</td><td data-rotulo="Status"><span class="selo selo-pendente">Pendente</span></td>
+          <td class="acoes-linha"><a class="botao botao-pequeno botao-primario" href="#">Pagar</a> <a class="botao botao-pequeno" href="#">Editar</a>
+            <form method="post" action="#" class="confirmar" data-confirmar="Cancelar esta dívida?"><button type="submit" class="botao botao-pequeno botao-perigo" name="acao" value="cancelar">Cancelar</button></form></td>
+        </tr>
+        <tr>
+          <td data-rotulo="Descrição">Cartão de crédito (3/10)</td><td data-rotulo="Categoria">Cartão</td><td data-rotulo="Vencimento">13/11/2026</td>
+          <td data-rotulo="Valor" class="num negativo">R$ 450,00</td><td data-rotulo="Status"><span class="selo selo-atrasada">Atrasada</span></td>
+          <td class="acoes-linha"><a class="botao botao-pequeno botao-primario" href="#">Pagar</a> <a class="botao botao-pequeno" href="#">Editar</a></td>
+        </tr>
+        <tr>
+          <td data-rotulo="Descrição">Internet</td><td data-rotulo="Categoria">Serviços</td><td data-rotulo="Vencimento">18/11/2026</td>
+          <td data-rotulo="Valor" class="num">R$ 99,90</td><td data-rotulo="Status"><span class="selo selo-pendente">Pendente</span></td>
+          <td class="acoes-linha"><a class="botao botao-pequeno botao-primario" href="#">Pagar</a></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row" colspan="3">Total</th><td class="num" data-rotulo="Total">R$ 2.049,90</td><td colspan="2"></td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <nav aria-label="Paginação">
+    <ul class="paginacao">
+      <li><span aria-disabled="true">Anterior</span></li>
+      <li><a href="#" aria-current="page">1</a></li>
+      <li><a href="#">2</a></li>
+      <li><a href="#">3</a></li>
+      <li><a href="#">Próxima</a></li>
+    </ul>
+  </nav>
+
+  <div class="vazio">
+    <p>Nenhuma movimentação neste período.</p>
+    <a class="botao botao-primario" href="#">Registrar recebimento</a>
+  </div>
+
+  <div class="grade-2">
+    <section class="cartao">
+      <h2 class="cartao-titulo">Nova dívida</h2>
+      <form class="formulario" method="post" action="#">
+        <div class="campo">
+          <label for="descricao" class="obrigatorio">Descrição</label>
+          <input type="text" id="descricao" name="descricao" required maxlength="120" placeholder="Ex.: Aluguel">
+        </div>
+        <div class="campo-linha">
+          <div class="campo">
+            <label for="valor" class="obrigatorio">Valor (R$)</label>
+            <input type="text" id="valor" name="valor" inputmode="decimal" required placeholder="0,00">
+            <span class="ajuda">Use vírgula para os centavos.</span>
+          </div>
+          <div class="campo">
+            <label for="vencimento" class="obrigatorio">Vencimento</label>
+            <input type="date" id="vencimento" name="vencimento" required value="2026-11-20">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="categoria_id">Categoria</label>
+          <select id="categoria_id" name="categoria_id">
+            <option value="1">Moradia</option>
+            <option value="2">Alimentação</option>
+            <option value="__nova">+ Nova categoria…</option>
+          </select>
+        </div>
+        <div class="campo" id="campo-nova-categoria">
+          <label for="nova_categoria">Nome da nova categoria</label>
+          <input type="text" id="nova_categoria" name="nova_categoria" maxlength="60">
+        </div>
+        <div class="campo-linha">
+          <div class="campo">
+            <label for="num_parcelas">Parcelas</label>
+            <input type="number" id="num_parcelas" name="num_parcelas" min="1" max="360" value="3">
+          </div>
+          <div class="campo">
+            <label for="juros">Juros ao mês (%)</label>
+            <input type="text" id="juros" name="juros" inputmode="decimal" aria-invalid="true" value="abc">
+            <span class="erro-campo">Informe um percentual válido.</span>
+          </div>
+        </div>
+        <div class="campo-check">
+          <input type="checkbox" id="recorrente" name="recorrente" value="1">
+          <div><label for="recorrente">Despesa recorrente (todo mês)</label><span class="ajuda">Gera uma nova dívida a cada mês.</span></div>
+        </div>
+        <div class="campo">
+          <label for="obs">Observações</label>
+          <textarea id="obs" name="obs" rows="3"></textarea>
+        </div>
+        <div class="botoes">
+          <button type="submit" class="botao botao-primario" name="acao" value="salvar">Salvar</button>
+          <a class="botao" href="#">Cancelar</a>
+        </div>
+      </form>
+    </section>
+
+    <div class="pilha">
+      <section class="cartao">
+        <h2 class="cartao-titulo">Detalhes</h2>
+        <dl class="detalhes">
+          <dt>Descrição</dt><dd>Cartão de crédito</dd>
+          <dt>Valor total</dt><dd>R$ 4.500,00</dd>
+          <dt>Parcela</dt><dd>3 de 10</dd>
+          <dt>Status</dt><dd><span class="selo selo-atrasada">Atrasada</span></dd>
+        </dl>
+      </section>
+      <details>
+        <summary>Como os juros são calculados?</summary>
+        <p>Os encargos são calculados por dia de atraso, conforme a taxa informada na dívida.</p>
+      </details>
+      <section class="cartao">
+        <h2 class="cartao-titulo">Botões</h2>
+        <p class="acoes">
+          <button type="button" class="botao">Padrão</button>
+          <button type="button" class="botao botao-primario">Primário</button>
+          <button type="button" class="botao botao-secundario">Secundário</button>
+          <button type="button" class="botao botao-perigo">Perigo</button>
+          <button type="button" class="botao botao-pequeno">Pequeno</button>
+          <button type="button" class="botao" disabled>Desabilitado</button>
+          <button type="button" class="link">Botão-link</button>
+        </p>
+        <p class="nao-imprimir texto-suave">Este parágrafo não aparece na impressão.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="rodape">
+  <p>Somalto — suas contas somando para o alto · <a href="#">Privacidade e termos</a></p>
+</footer>
+</body>
+</html>

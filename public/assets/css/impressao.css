@@ -1,0 +1,176 @@
+/* Somalto — impressão (carregado com media="print") */
+@page {
+  size: A4;
+  margin: 15mm 12mm 18mm;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  font-size: 10.5pt;
+  line-height: 1.4;
+}
+
+*,
+*::before,
+*::after {
+  background: transparent !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.barra-movel,
+.lateral,
+.lateral-fundo,
+.rodape,
+.menu-botao,
+.menu-alternar,
+.pular,
+.nao-imprimir,
+.filtros,
+.paginacao,
+.botoes,
+.acoes,
+.acoes-linha,
+button,
+.botao,
+form.confirmar {
+  display: none !important;
+}
+
+.somente-impressao {
+  display: block !important;
+}
+span.somente-impressao,
+strong.somente-impressao {
+  display: inline !important;
+}
+
+.conteudo,
+.publico-conteudo {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+a {
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.cartao,
+.indicador,
+.vazio,
+.alerta,
+details {
+  border: 1px solid #999999 !important;
+  border-radius: 0 !important;
+  padding: 6pt 8pt !important;
+  margin-bottom: 8pt !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.grade,
+.grade-2,
+.grade-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 6pt !important;
+}
+
+/* Tabelas: sempre em formato de tabela, mesmo se a janela for estreita */
+.tabela-wrap {
+  overflow: visible !important;
+  border: 0 !important;
+  margin: 0 0 10pt !important;
+  width: 100% !important;
+}
+.tabela {
+  display: table !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 9.5pt;
+}
+.tabela thead {
+  display: table-header-group !important; /* repete o cabeçalho em cada página */
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  clip-path: none !important;
+}
+.tabela tbody { display: table-row-group !important; }
+.tabela tfoot { display: table-footer-group !important; }
+.tabela tr {
+  display: table-row !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.tabela th,
+.tabela td {
+  display: table-cell !important;
+  width: auto !important;
+  position: static !important;
+  padding: 3pt 5pt !important;
+  border: 0.5pt solid #777777 !important;
+  text-align: left;
+}
+.tabela td[data-rotulo]::before {
+  display: none !important;
+  content: none !important;
+}
+.tabela thead th {
+  font-weight: 700;
+  border-bottom: 1pt solid #000000 !important;
+}
+.tabela .num {
+  text-align: right !important;
+}
+
+.selo {
+  border: 0.5pt solid #555555 !important;
+  padding: 0 4pt !important;
+}
+
+.barra {
+  border: 0.5pt solid #555555 !important;
+}
+.barra-preenchida {
+  background: #555555 !important;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.negativo {
+  font-weight: 700;
+}
+
+.detalhes {
+  display: grid !important;
+  grid-template-columns: max-content 1fr !important;
+}
+
+details > :not(summary) {
+  display: block !important;
+}
+
+/* Sem o menu lateral, o conteúdo ocupa a página inteira */
+.area {
+  margin-left: 0 !important;
+}

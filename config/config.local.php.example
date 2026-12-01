@@ -1,0 +1,29 @@
+<?php
+// Copie para config/config.local.php (não versionado) e ajuste.
+// Permissões sugeridas: chmod 640, dono root, grupo do PHP-FPM (www-data).
+return [
+    'APP_URL'        => 'https://financas.seudominio.com.br',
+    'APP_AMBIENTE'   => 'producao',
+    'DB_HOST'        => '127.0.0.1',
+    'DB_NOME'        => 'somalto',
+    'DB_USUARIO'     => 'somalto_app',
+    'DB_SENHA'       => 'troque-por-uma-senha-forte',
+    'MAIL_MODO'      => 'smtp',
+    'MAIL_DE'        => 'nao-responda@seudominio.com.br',
+    // LGPD: identificação do controlador e canal de privacidade (aparecem nas políticas)
+    'CONTROLADOR_NOME'     => 'Razão Social Ltda',
+    'CONTROLADOR_CNPJ'     => '00.000.000/0001-00',
+    'CONTROLADOR_ENDERECO' => 'Rua Exemplo, 123 — Cidade/UF — CEP 00000-000',
+    'CONTATO_PRIVACIDADE'  => 'privacidade@seudominio.com.br',
+    // Opção A — Gmail: só estas três linhas (host, porta e segurança são automáticos; o remetente
+    // passa a ser a própria conta). A senha é uma "senha de app" (myaccount.google.com/apppasswords).
+    // 'SMTP_PROVEDOR' => 'gmail',
+    // 'SMTP_USUARIO'  => 'suaconta@gmail.com',
+    // 'SMTP_SENHA'    => 'abcd efgh ijkl mnop',
+    // Opção B — servidor próprio ou serviço transacional:
+    'SMTP_HOST'      => 'smtp.seuprovedor.com.br',
+    'SMTP_PORTA'     => '587',
+    'SMTP_SEGURANCA' => 'tls',
+    'SMTP_USUARIO'   => 'nao-responda@seudominio.com.br',
+    'SMTP_SENHA'     => 'senha-do-smtp',
+];

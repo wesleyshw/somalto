@@ -1,0 +1,29 @@
+# .htaccess da RAIZ do site em hospedagem Apache compartilhada (ex.: InfinityFree: htdocs/.htaccess),
+# quando o projeto inteiro fica dentro da pasta pública. Só public/ pode ser acessado pelo navegador.
+# Mantenha o bloco "InfinityFree Managed Code" que o painel cria, se houver.
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # HTTPS sempre
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # Pastas internas e arquivos ocultos: proibido
+    RewriteRule ^(config|includes|storage|database|scripts|templates|tests|docs|\.lgpd|\.git)(/|$) - [F,L]
+    RewriteRule (^|/)\. - [F,L]
+
+    # Todo o resto é servido de public/ (o endereço continua sem "/public")
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>
+
+# Sem mod_rewrite o site não funciona; bloqueia tudo em vez de expor as pastas internas.
+<IfModule !mod_rewrite.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</IfModule>
